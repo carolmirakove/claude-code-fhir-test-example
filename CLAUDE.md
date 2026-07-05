@@ -1,0 +1,1 @@
+This project uses a tiered subagent pipeline: test-planner and test-prioritizer run on Sonnet since test design requires judgment; test-implementer runs on Sonnet for reliable code generation; spec-lookup runs on Haiku for fast, low-stakes FHIR spec lookups, keeping high-volume reference queries cheap without sacrificing quality on planning and implementation.

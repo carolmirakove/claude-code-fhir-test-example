@@ -1,0 +1,12 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "unit: fast, isolated tests with no network calls",
+    "integration: single-call tests against the live FHIR reference server",
+    "e2e: multi-call workflow tests against the live FHIR reference server",
+]
+# Custom marks above resolve via MarkGenerator.__getattr__, which basedpyright/pyright
+# (strict mode) flags as reportArgumentType at each `@pytest.mark.<name>` usage —
+# a known false positive, since built-in marks (skipif, parametrize, ...) are explicit
+# stub attributes and don't trigger it. Suppress per-usage with:
+#   @pytest.mark.integration  # pyright: ignore[reportArgumentType]
